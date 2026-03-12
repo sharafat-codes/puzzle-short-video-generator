@@ -1,0 +1,130 @@
+2026-03-11 15:56:33,953 - INFO - Starting batch generation of 1 videos.
+2026-03-11 15:56:33,968 - ERROR - Video 1: Failed with error: Invalid font Impact, pillow failed to use it with error cannot open resource
+2026-03-11 15:56:33,974 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-11 15:57:08,787 - INFO - Starting batch generation of 1 videos.
+2026-03-11 15:57:08,801 - ERROR - Video 1: Failed with error: Invalid font Arial, pillow failed to use it with error cannot open resource
+2026-03-11 15:57:08,807 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-11 15:57:49,499 - INFO - Starting batch generation of 1 videos.
+2026-03-11 15:57:49,688 - ERROR - Video 1: Failed with error: 'CompositeVideoClip' object has no attribute 'crossfadein'
+2026-03-11 15:57:49,704 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-11 15:58:12,561 - INFO - Starting batch generation of 1 videos.
+2026-03-11 15:58:14,271 - ERROR - Video 1: Failed with error: 'AudioLoop' object has no attribute 'write_audiofile'
+2026-03-11 15:58:14,413 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-11 15:59:13,678 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:03:11,978 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:03:11,990 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:03:11,991 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:03:41,572 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:03:41,584 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:03:41,585 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:04:28,469 - INFO - Video 1: Generated successfully.
+2026-03-11 16:04:31,746 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:04:31,755 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:04:31,756 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:07:44,721 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:12:48,918 - INFO - Video 1: Generated successfully.
+2026-03-11 16:12:49,024 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:13:24,476 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:16:41,570 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:16:41,580 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:16:41,581 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:17:02,998 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:17:03,013 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:17:03,014 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:17:15,352 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:17:15,364 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:17:15,365 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:17:54,749 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:22:34,088 - INFO - Video 1: Generated successfully.
+2026-03-11 16:22:34,169 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:32:00,060 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:37:26,014 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:43:54,995 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:43:55,008 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:43:55,009 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:44:01,395 - INFO - Video 1: Generated successfully.
+2026-03-11 16:44:01,554 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:44:40,825 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:44:40,835 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:44:40,836 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:45:25,028 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:46:50,280 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:46:50,288 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:46:50,288 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:47:05,257 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:47:05,269 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:47:05,270 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:47:24,145 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:50:36,091 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:50:36,105 - INFO - Video 1: Already exists. Skipping.
+2026-03-11 16:50:36,106 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:51:17,960 - INFO - Starting batch generation of 1 videos.
+2026-03-11 16:52:54,815 - INFO - Video 1: Generated successfully.
+2026-03-11 16:52:54,914 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-11 16:55:43,727 - INFO - Video 1: Generated successfully.
+2026-03-11 16:55:43,815 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 11:16:24,702 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:16:25,065 - ERROR - Video 1: Failed with error: 'CompositeVideoClip' object has no attribute 'crossfadein'
+2026-03-12 11:16:25,066 - ERROR - Traceback (most recent call last):
+  File "D:\python-video-download\puzzle\generator.py", line 46, in generate_single_video
+    final_clip = build_puzzle_video(
+  File "D:\python-video-download\puzzle\builder.py", line 67, in build_puzzle_video
+    hook = create_hook_scene()
+  File "D:\python-video-download\puzzle\scenes.py", line 33, in create_hook_scene
+    clip = clip.crossfadein(0.2).crossfadeout(0.2)
+AttributeError: 'CompositeVideoClip' object has no attribute 'crossfadein'
+
+2026-03-12 11:16:25,072 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-12 11:22:26,177 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:22:30,053 - ERROR - Video 1: Failed with error: VideoClip.__init__() got an unexpected keyword argument 'has_mask'
+2026-03-12 11:22:30,056 - ERROR - Traceback (most recent call last):
+  File "D:\python-video-download\puzzle\generator.py", line 46, in generate_single_video
+    final_clip = build_puzzle_video(
+  File "D:\python-video-download\puzzle\builder.py", line 77, in build_puzzle_video
+    answer = create_answer_scene(answer_text)
+  File "D:\python-video-download\puzzle\scenes.py", line 181, in create_answer_scene
+    final_answer = flash_effect(final_answer, flash_time=0.0, flash_duration=0.2)
+  File "D:\python-video-download\puzzle\effects.py", line 363, in flash_effect
+    flash = VideoClip(make_flash, duration=clip.duration, has_mask=True)
+TypeError: VideoClip.__init__() got an unexpected keyword argument 'has_mask'
+
+2026-03-12 11:22:30,099 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-12 11:26:36,232 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:26:40,706 - ERROR - Video 1: Failed with error: VideoClip.__init__() got an unexpected keyword argument 'has_mask'
+2026-03-12 11:26:40,707 - ERROR - Traceback (most recent call last):
+  File "D:\python-video-download\puzzle\generator.py", line 46, in generate_single_video
+    final_clip = build_puzzle_video(
+  File "D:\python-video-download\puzzle\builder.py", line 143, in build_puzzle_video
+    vignette_overlay = create_gradient_vignette(total_duration, bg.size)
+  File "D:\python-video-download\puzzle\builder.py", line 141, in create_gradient_vignette
+    return VideoClip(make_frame, duration=duration, has_mask=True)
+TypeError: VideoClip.__init__() got an unexpected keyword argument 'has_mask'
+
+2026-03-12 11:26:40,773 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-12 11:28:20,515 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:28:26,645 - ERROR - Video 1: Failed with error: 'AudioFileClip' object has no attribute 'with_volume'
+2026-03-12 11:28:26,646 - ERROR - Traceback (most recent call last):
+  File "D:\python-video-download\puzzle\generator.py", line 46, in generate_single_video
+    final_clip = build_puzzle_video(
+  File "D:\python-video-download\puzzle\builder.py", line 142, in build_puzzle_video
+    whoosh = whoosh.with_volume(0.4)
+AttributeError: 'AudioFileClip' object has no attribute 'with_volume'
+
+2026-03-12 11:28:26,718 - INFO - Batch generation finished. Success: 0, Failed: 1
+2026-03-12 11:29:45,589 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:35:17,343 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:44:31,571 - INFO - Video 1: Generated successfully.
+2026-03-12 11:44:31,679 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 11:50:40,660 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 11:50:40,670 - INFO - Video 1: Already exists. Skipping.
+2026-03-12 11:50:40,671 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 11:51:04,902 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 12:00:11,943 - INFO - Video 1: Generated successfully.
+2026-03-12 12:00:12,104 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 12:04:31,663 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 12:15:17,935 - INFO - Video 1: Generated successfully.
+2026-03-12 12:15:18,058 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 13:17:07,352 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 13:17:07,361 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_1.mp4
+2026-03-12 13:24:33,330 - INFO - Video 1: Generated successfully.
+2026-03-12 13:24:33,507 - INFO - Batch generation finished. Success: 1, Failed: 0
