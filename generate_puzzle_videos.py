@@ -52,6 +52,11 @@ def main():
         help="Add intro scene before hook (adds ~1.5s to video)"
     )
     parser.add_argument(
+        "--no-narration",
+        action="store_true",
+        help="Disable voice narration (enabled by default)"
+    )
+    parser.add_argument(
         "--preview",
         action="store_true",
         help="Generate a single preview video to test effects"
@@ -89,7 +94,9 @@ def main():
         generate_preview(
             puzzle_text="What has keys but no locks?",
             answer_text="A Piano",
-            output_path="preview_video.mp4"
+            output_path="preview_video.mp4",
+            use_narration=not args.no_narration,
+            hook_text="Can you solve this riddle?"
         )
         return
 
@@ -97,7 +104,8 @@ def main():
     generate_all_videos(
         args.input,
         use_progress_bar=not args.no_progress_bar,
-        use_intro=args.with_intro
+        use_intro=args.with_intro,
+        use_narration=not args.no_narration
     )
 
 

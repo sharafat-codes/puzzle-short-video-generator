@@ -30,10 +30,19 @@ WIDTH, HEIGHT = VIDEO_CONFIG["resolution"]
 CONTENT_RWIDTH = WIDTH - 100
 
 
-def create_hook_scene() -> CompositeVideoClip:
-    """Hook scene with attention-grabbing animation."""
+def create_hook_scene(hook_text: str = None) -> CompositeVideoClip:
+    """Hook scene with attention-grabbing animation.
+
+    Args:
+        hook_text: Custom hook text from JSON, or uses default if None
+    """
     duration = VIDEO_CONFIG["hook_duration"]
-    text = "Can you solve this puzzle? 🧠"
+
+    # Use custom hook text if provided, otherwise use default
+    if hook_text:
+        text = hook_text
+    else:
+        text = "Can you solve this puzzle? 🧠"
 
     clip = create_styled_text(text, role="hook", size=(CONTENT_RWIDTH, HEIGHT))
     clip = clip.with_duration(duration)
@@ -127,8 +136,24 @@ def create_countdown_with_progress_bar() -> CompositeVideoClip:
         text_align='center'
     ).with_duration(total_seconds).with_position(('center', 1560))
 
+    # Add "COMMENT YOUR ANSWER!" prompt at top - CRITICAL for engagement
+    comment_prompt = TextClip(
+        text="💬 COMMENT YOUR ANSWER!",
+        font=STYLE_CONFIG.get("font_family", "Impact"),
+        font_size=55,
+        color='#FFD700',  # Gold color for visibility
+        stroke_color='black',
+        stroke_width=3,
+        size=(WIDTH, 120),
+        method='caption',
+        text_align='center'
+    ).with_duration(total_seconds).with_position(('center', 280))
+
+    # Add pulsing effect to comment prompt for attention
+    comment_prompt = zoom_pulse_effect(comment_prompt, scale_range=(0.97, 1.03), pulse_speed=2)
+
     final = CompositeVideoClip(
-        [countdown_sequence, progress_bar, think_text],
+        [countdown_sequence, progress_bar, think_text, comment_prompt],
         size=(WIDTH, HEIGHT)
     ).with_duration(total_seconds)
 

@@ -15,6 +15,7 @@ from scenes import (
 from assets import get_random_background, get_background_audio
 from effects import add_vignette
 from config import VIDEO_CONFIG
+from narration import generate_narration_for_video
 import os
 import numpy as np
 
@@ -50,7 +51,10 @@ def build_puzzle_video(
     answer_text: str,
     use_progress_bar: bool = True,
     use_intro: bool = False,
-    category: str = "BRAIN TEASER"
+    category: str = "BRAIN TEASER",
+    use_narration: bool = True,
+    difficulty: str = "medium",
+    hook_text: str = None
 ) -> CompositeVideoClip:
     """
     Assembles the complete video from individual scenes and assets
@@ -62,9 +66,12 @@ def build_puzzle_video(
         use_progress_bar: If True, shows animated progress bar during countdown
         use_intro: If True, adds intro scene before hook
         category: Category label for intro scene
+        use_narration: If True, adds voice narration
+        difficulty: Puzzle difficulty (easy/medium/hard) for narration style
+        hook_text: Custom hook text from JSON (optional)
     """
     # 1. Generate scenes with animations
-    hook = create_hook_scene()
+    hook = create_hook_scene(hook_text)
     puzzle = create_puzzle_scene(puzzle_text)
 
     # Use either countdown with progress bar or simple countdown
@@ -126,11 +133,26 @@ def build_puzzle_video(
         size=bg.size
     )
 
-    # 7. Audio - Background Music
+    # 7. Audio - Background Music (lower volume if narration enabled)
     audio = get_background_audio()
     audio = audio.with_duration(total_duration)
+    if use_narration:
+        # Lower background music when voice is present
+        audio = audio.with_volume_scaled(0.4)  # Reduce by 60% for voice clarity
 
-    # 8. Add Sound Effects Layer (if available)
+    # 8. Generate Voice Narration (if enabled)
+    narration_clips = None
+    if use_narration:
+        narration_clips = generate_narration_for_video(
+            puzzle_text=puzzle_text,
+            answer_text=answer_text,
+            difficulty=difficulty,
+            category=category,
+            hook_text=hook_text
+        )
+        )
+
+    # 9. Add Sound Effects Layer (if available)
     sfx = create_sound_effects()
     audio_clips = [audio]
 
@@ -162,7 +184,51 @@ def build_puzzle_video(
         ding = ding.with_volume_scaled(0.5)
         audio_clips.append(ding)
 
-    # Combine all audio
+    # 10. Add Narration Audio (synced with scenes)
+    if narration_clips:
+        print("   🎙️  Adding voice narration to video...")
+
+        # Debug: Print scene timings and narration durations
+        print(f"   Scene timings: Hook={scene_starts.get('hook', 0):.1f}s, "
+              f"Puzzle={scene_starts.get('puzzle', 0):.1f}s, "
+              f"Countdown={scene_starts.get('countdown', 0):.1f}s")
+
+        for key, clip in narration_clips.items():
+            print(f"   {key.capitalize()} narration: {clip.duration:.2f}s")
+
+        # Sync narration with scene starts - NO DELAYS to prevent overflow
+        if 'hook' in narration_clips:
+            hook_narration = narration_clips['hook'].with_start(scene_starts['hook'])
+            audio_clips.append(hook_narration)
+
+        if 'puzzle' in narration_clips:
+            # Start immediately when puzzle scene begins (no delay)
+            puzzle_narration = narration_clips['puzzle'].with_start(scene_starts['puzzle'])
+            # Ensure it doesn't overflow into countdown
+            puzzle_duration = VIDEO_CONFIG['puzzle_duration']
+            if narration_clips['puzzle'].duration > puzzle_duration:
+                print(f"   ⚠️  Warning: Puzzle narration ({narration_clips['puzzle'].duration:.1f}s) "
+                      f"longer than scene ({puzzle_duration}s)!")
+                # Trim narration to fit scene
+                puzzle_narration = puzzle_narration.subclipped(0, puzzle_duration)
+            audio_clips.append(puzzle_narration)
+
+        if 'countdown' in narration_clips:
+            # Play exactly at countdown start
+            countdown_narration = narration_clips['countdown'].with_start(scene_starts['countdown'])
+            audio_clips.append(countdown_narration)
+
+        if 'answer' in narration_clips:
+            # Sync with answer reveal
+            answer_narration = narration_clips['answer'].with_start(scene_starts['answer'])
+            audio_clips.append(answer_narration)
+
+        if 'cta' in narration_clips:
+            # Final call to action
+            cta_narration = narration_clips['cta'].with_start(scene_starts['cta'])
+            audio_clips.append(cta_narration)
+
+    # Combine all audio layers
     if len(audio_clips) > 1:
         final_audio = CompositeAudioClip(audio_clips)
         final = final.with_audio(final_audio)

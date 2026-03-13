@@ -128,3 +128,33 @@ AttributeError: 'AudioFileClip' object has no attribute 'with_volume'
 2026-03-12 13:17:07,361 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_1.mp4
 2026-03-12 13:24:33,330 - INFO - Video 1: Generated successfully.
 2026-03-12 13:24:33,507 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 13:40:31,620 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 13:40:31,628 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_2.mp4
+2026-03-12 13:50:30,599 - INFO - Video 1: Generated successfully.
+2026-03-12 13:50:30,699 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 15:58:08,239 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 15:58:08,249 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_3.mp4
+2026-03-12 16:06:34,083 - INFO - Video 1: Generated successfully.
+2026-03-12 16:06:34,276 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 16:10:35,092 - INFO - Starting batch generation of 1 videos with effects.
+2026-03-12 16:10:35,104 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_4.mp4
+2026-03-12 16:21:19,363 - INFO - Video 1: Generated successfully.
+2026-03-12 16:21:19,466 - INFO - Batch generation finished. Success: 1, Failed: 0
+2026-03-12 16:37:15,542 - INFO - Starting batch generation of 8 videos with effects.
+2026-03-12 16:37:15,555 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_5.mp4
+2026-03-12 16:45:35,569 - INFO - Video 1: Generated successfully.
+2026-03-12 16:53:20,456 - INFO - Video 2: Generated successfully.
+2026-03-12 17:00:44,377 - INFO - Video 3: Generated successfully.
+2026-03-12 17:07:47,980 - INFO - Video 4: Generated successfully.
+2026-03-12 17:14:49,532 - INFO - Video 5: Generated successfully.
+2026-03-13 11:14:33,745 - INFO - Starting batch generation of 8 videos with effects.
+2026-03-13 11:14:33,758 - INFO - Video 1: Already exists. Using unique name: output_videos\video_001_6.mp4
+2026-03-13 11:27:17,859 - INFO - Video 1: Generated successfully.
+2026-03-13 11:27:17,959 - INFO - Video 2: Already exists. Using unique name: output_videos\video_002_1.mp4
+2026-03-13 13:01:01,366 - INFO - Starting batch generation of 5 videos with effects.
+2026-03-13 13:08:49,493 - INFO - Video 1: Generated successfully.
+2026-03-13 13:17:07,702 - INFO - Video 2: Generated successfully.
+2026-03-13 13:25:53,718 - INFO - Video 3: Generated successfully.
+2026-03-13 13:34:17,074 - INFO - Video 4: Generated successfully.
+2026-03-13 13:42:33,948 - INFO - Video 5: Generated successfully.
+2026-03-13 13:42:34,047 - INFO - Batch generation finished. Success: 5, Failed: 0

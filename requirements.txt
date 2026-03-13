@@ -1,0 +1,16 @@
+# Python Video Puzzle Generator - Requirements
+
+# Core video processing
+moviepy>=2.0.0
+Pillow>=10.0.0  # Image processing for backgrounds
+
+# Text-to-Speech for voice narration
+edge-tts>=6.1.0  # RECOMMENDED - High quality Microsoft voices
+gTTS>=2.5.0      # Fallback - Google Text-to-Speech
+
+# Progress bars
+tqdm>=4.65.0
+
+# Optional: Additional TTS engines (choose one if desired)
+# pyttsx3>=2.90  # Offline TTS (lower quality but no internet needed)
+# TTS>=0.22.0    # Coqui TTS (high quality, GPU recommended)

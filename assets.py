@@ -1,7 +1,7 @@
 import os
 import random
 import urllib.request
-from moviepy import ImageClip, AudioFileClip
+from moviepy import ImageClip, AudioFileClip, ColorClip
 from config import VIDEO_CONFIG
 
 # Ensure directories exist
@@ -33,7 +33,10 @@ def get_random_background() -> ImageClip:
     """
     Returns an ImageClip from a random image in assets/backgrounds.
     If none exist, downloads a default blue-ish blurred background.
+    Automatically resizes and crops to match video resolution (1080x1920).
     """
+    from PIL import Image
+
     bg_dir = "assets/backgrounds"
     images = [f for f in os.listdir(bg_dir) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
 
@@ -43,11 +46,49 @@ def get_random_background() -> ImageClip:
         images = ["default_bg.jpg"]
 
     chosen_image = random.choice(images)
-    clip = ImageClip(os.path.join(bg_dir, chosen_image))
+    image_path = os.path.join(bg_dir, chosen_image)
 
-    # Ensure it matches video resolution
-    # Not resizing since it's an assumption it fits, or we just rely on composite cropping
-    return clip
+    # Load image and check dimensions
+    try:
+        img = Image.open(image_path)
+        target_width, target_height = 1080, 1920  # From VIDEO_CONFIG
+
+        # Calculate aspect ratios
+        img_aspect = img.width / img.height
+        target_aspect = target_width / target_height
+
+        # Resize to cover the target area (crop to fit)
+        if img_aspect > target_aspect:
+            # Image is wider - fit to height, crop width
+            new_height = target_height
+            new_width = int(img.width * (target_height / img.height))
+        else:
+            # Image is taller - fit to width, crop height
+            new_width = target_width
+            new_height = int(img.height * (target_width / img.width))
+
+        # Resize image
+        img_resized = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
+
+        # Center crop to exact target size
+        left = (new_width - target_width) // 2
+        top = (new_height - target_height) // 2
+        img_cropped = img_resized.crop((left, top, left + target_width, top + target_height))
+
+        # Save processed image temporarily
+        processed_path = os.path.join(bg_dir, f"processed_{chosen_image}")
+        img_cropped.save(processed_path, quality=95)
+
+        # Load as MoviePy ImageClip
+        clip = ImageClip(processed_path)
+        return clip
+
+    except Exception as e:
+        print(f"Error processing background image: {e}")
+        print("Creating solid color fallback background...")
+        # Fallback to solid color if image fails
+        from moviepy import ColorClip
+        return ColorClip(size=(1080, 1920), color=(30, 30, 50))
 
 def get_background_audio() -> AudioFileClip:
     """

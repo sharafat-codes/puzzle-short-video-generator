@@ -11,7 +11,7 @@ VIDEO_CONFIG = {
     # Scene Durations (seconds)
     "intro_duration": 1.5,
     "hook_duration": 2,
-    "puzzle_duration": 4,
+    "puzzle_duration": 5,  # Extended to 5s for voice narration
     "countdown_seconds": 5,
     "answer_duration": 3,
     "cta_duration": 1.5,  # Extended for more engagement

@@ -19,7 +19,8 @@ def generate_single_video(
     puzzle_data: dict,
     index: int,
     use_progress_bar: bool = True,
-    use_intro: bool = False
+    use_intro: bool = False,
+    use_narration: bool = True
 ) -> bool:
     """
     Generates a single video with advanced effects.
@@ -29,6 +30,8 @@ def generate_single_video(
         puzzle = puzzle_data.get("puzzle")
         answer = puzzle_data.get("answer")
         category = puzzle_data.get("category", "BRAIN TEASER")
+        difficulty = puzzle_data.get("difficulty", "medium")
+        hook = puzzle_data.get("hook", None)  # Get custom hook text if available
 
         if not puzzle or not answer:
             logging.error(f"Video {index}: Invalid data format. Missing puzzle or answer.")
@@ -52,7 +55,10 @@ def generate_single_video(
             answer,
             use_progress_bar=use_progress_bar,
             use_intro=use_intro,
-            category=category
+            category=category,
+            use_narration=use_narration,
+            difficulty=difficulty,
+            hook_text=hook
         )
 
         # Write to file with optimized settings
@@ -85,7 +91,8 @@ def generate_all_videos(
     json_filepath: str,
     max_workers: int = 1,  # Sequential to avoid ffmpeg issues
     use_progress_bar: bool = True,
-    use_intro: bool = False
+    use_intro: bool = False,
+    use_narration: bool = True
 ):
     """
     Main orchestration function to generate all videos with advanced effects.
@@ -95,6 +102,7 @@ def generate_all_videos(
         max_workers: Number of parallel workers (keep at 1 for stability)
         use_progress_bar: Show animated progress bar during countdown
         use_intro: Add intro scene before hook
+        use_narration: Enable voice narration for engagement
     """
     if not os.path.exists(json_filepath):
         logging.error(f"Data file {json_filepath} not found.")
@@ -121,6 +129,7 @@ def generate_all_videos(
     print(f"║  📊 Videos to generate: {total_videos:<36}║")
     print(f"║  ✨ Progress Bar: {'Enabled' if use_progress_bar else 'Disabled':<41}║")
     print(f"║  🎬 Intro Scene: {'Enabled' if use_intro else 'Disabled':<42}║")
+    print(f"║  🎙️  Voice Narration: {'Enabled' if use_narration else 'Disabled':<38}║")
     print("║                                                              ║")
     print("║  🔥 NEW EFFECTS:                                            ║")
     print("║    • Zoom pulse animations on countdown                     ║")
@@ -129,6 +138,8 @@ def generate_all_videos(
     print("║    • Progress bar with timer                                ║")
     print("║    • Cinematic vignette overlay                             ║")
     print("║    • Fade transitions between scenes                        ║")
+    if use_narration:
+        print("║    • 🆕 AI Voice Narration (Engaging!)                        ║")
     print("╚══════════════════════════════════════════════════════════════╝")
 
     logging.info(f"Starting batch generation of {total_videos} videos with effects.")
@@ -143,7 +154,8 @@ def generate_all_videos(
                 puzzle,
                 i+1,
                 use_progress_bar=use_progress_bar,
-                use_intro=use_intro
+                use_intro=use_intro,
+                use_narration=use_narration
             )
             if success:
                 successful += 1
@@ -158,7 +170,7 @@ def generate_all_videos(
     logging.info(f"Batch generation finished. Success: {successful}, Failed: {failed}")
 
 
-def generate_preview(puzzle_text: str, answer_text: str, output_path: str = "preview.mp4"):
+def generate_preview(puzzle_text: str, answer_text: str, output_path: str = "preview.mp4", use_narration: bool = True, hook_text: str = None):
     """
     Generate a single preview video for testing effects.
     Useful for testing before batch generation.
@@ -166,12 +178,17 @@ def generate_preview(puzzle_text: str, answer_text: str, output_path: str = "pre
     from builder import build_puzzle_video
 
     print("🎬 Generating preview video with all effects...")
+    if use_narration:
+        print("🎙️  Voice narration: Enabled")
 
     clip = build_puzzle_video(
         puzzle_text,
         answer_text,
         use_progress_bar=True,
-        use_intro=False
+        use_intro=False,
+        use_narration=use_narration,
+        difficulty="easy",
+        hook_text=hook_text
     )
 
     clip.write_videofile(

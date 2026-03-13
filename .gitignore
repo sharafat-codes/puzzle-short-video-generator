@@ -1,1 +1,64 @@
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Generated Videos
+output_videos/
+preview_video.mp4
+*_preview.mp4
+
+# Assets & Media
+assets/audio/bg_music.mp3
+assets/audio/narration/
+assets/backgrounds/processed_*
+assets/backgrounds/default_bg.jpg
+bg.jpg
+bg_music.mp3
+
+# Temporary Files
+tmp/
+*TEMP*.mp4
+*.tmp
+
+# Logs
+video_generation.log
+*.log
+
+# Thumbnails
+test_thumbnail*.jpg
+test_thumbnail*.png
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS Files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Project Specific
+*.mp4
+!assets/**/*.mp4
+*.mp3
+!assets/**/*.mp3

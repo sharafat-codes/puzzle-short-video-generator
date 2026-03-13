@@ -1,6 +1,37 @@
 [
     {
-        "puzzle": "What has to be broken before you can use it?",
-        "answer": "An egg"
+        "hook": "Solve this in 5 seconds",
+        "puzzle": "What has hands but can't clap?",
+        "answer": "A clock",
+        "difficulty": "easy",
+        "category": "RIDDLE"
+    },
+    {
+        "hook": "Only geniuses get this",
+        "puzzle": "What runs but never walks?",
+        "answer": "A river",
+        "difficulty": "easy",
+        "category": "RIDDLE"
+    },
+    {
+        "hook": "Think fast!",
+        "puzzle": "Which month has 28 days?",
+        "answer": "All months",
+        "difficulty": "easy",
+        "category": "TRICK QUESTION"
+    },
+    {
+        "hook": "Can you solve it?",
+        "puzzle": "What gets bigger the more you take?",
+        "answer": "A hole",
+        "difficulty": "medium",
+        "category": "LOGIC"
+    },
+    {
+        "hook": "99% fail this",
+        "puzzle": "What has one eye but can't see?",
+        "answer": "A needle",
+        "difficulty": "medium",
+        "category": "BRAIN TEASER"
     }
 ]
